@@ -279,18 +279,19 @@ function LearningHub() {
       <section className="courseShelf" id="courses">
         <div className="shelfHead"><div><span>LEARNING LIBRARY</span><h2>Start with one useful idea.</h2></div><p>Full interactive courses with labs and badges, plus quick cheat sheets you can skim in minutes.</p></div>
         <div className="courseGrid">
-          <a className="courseCard featured" href="/rest-api/">
-            <div className="courseIcon">REST</div>
-            <h3>REST APIs for AI Users</h3>
-            <p>Read an API request, fetch a cat fact, and practice diagnosing common responses.</p>
-            <div className="courseFoot"><span>Interactive lab</span><b>Start course →</b></div>
-          </a>
           <a className="courseCard featured" href={registered ? "/api-basics/" : "#register"}>
             <div className="courseMeta"><span>AVAILABLE NOW</span><b>01</b></div>
             <div className="courseIcon">API</div>
             <h3>What is an API?</h3>
             <p>See how software asks other software for something, then send a simulated payment request yourself.</p>
             <div className="courseFoot"><span>7 min · Interactive lab</span><b>{registered ? "Start course →" : "Register to unlock →"}</b></div>
+          </a>
+          <a className="courseCard featured" href="/rest-api/">
+            <div className="courseMeta"><span>AVAILABLE NOW</span><b>06</b></div>
+            <div className="courseIcon">REST</div>
+            <h3>REST APIs for AI Users</h3>
+            <p>Read an API request, fetch a cat fact, and practice diagnosing common responses.</p>
+            <div className="courseFoot"><span>Interactive lab</span><b>Start course →</b></div>
           </a>
           <div className="courseCard upcoming">
             <div className="courseMeta blueText"><span>PLANNED</span><b>02</b></div>
