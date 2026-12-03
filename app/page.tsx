@@ -187,7 +187,7 @@ function ApiBasics() {
         </div>
       </div>
 
-      <footer><a className="brand" href="#top"><span className="brandMark">↗</span> API, plainly</a><p>Built for curious people, not just developers.</p><span>Back to Basics · Lesson 01</span></footer>
+      <footer><a className="brand" href="#top"><span className="brandMark">↗</span> API, plainly</a><a href="/rest-api/">Next course: REST APIs for AI Users →</a><span>Back to Basics · Lesson 01</span></footer>
     </main>
   );
 }
@@ -279,6 +279,12 @@ function LearningHub() {
       <section className="courseShelf" id="courses">
         <div className="shelfHead"><div><span>LEARNING LIBRARY</span><h2>Start with one useful idea.</h2></div><p>Full interactive courses with labs and badges, plus quick cheat sheets you can skim in minutes.</p></div>
         <div className="courseGrid">
+          <a className="courseCard featured" href="/rest-api/">
+            <div className="courseIcon">REST</div>
+            <h3>REST APIs for AI Users</h3>
+            <p>Read an API request, fetch a cat fact, and practice diagnosing common responses.</p>
+            <div className="courseFoot"><span>Interactive lab</span><b>Start course →</b></div>
+          </a>
           <a className="courseCard featured" href={registered ? "/api-basics/" : "#register"}>
             <div className="courseMeta"><span>AVAILABLE NOW</span><b>01</b></div>
             <div className="courseIcon">API</div>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn to read REST API requests and responses with a live cat facts lab.">
+<title>REST APIs for AI Users | AI Enablement Learning Hub</title>
+<link rel="stylesheet" href="/rest-api/course.css">
+<script src="/rest-api/lab.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Course navigation"><a href="/">Learning Hub</a> <a href="/api-basics/">API Basics</a></nav>
+  <header>
+    <h1><span>REST APIs</span> for AI Users</h1>
+    <p>Learn to read a request, make a real API call, and figure out what to do when a response comes back with an error.</p>
+    <a class="button" href="#lab">Try the live lab ↓</a>
+  </header>
+  <section>
+    <h2>What REST adds to the waiter analogy</h2>
+    <p>Your app places an order, the API carries the request, and the service does the work. A REST API organizes the interaction around resources, such as orders or subscriptions. The method says what to do and the path identifies the resource.</p>
+    <dl class="methods">
+      <div><dt><code>GET /orders/42</code></dt><dd>Read the status of Cloud Grind order 42.</dd></div>
+      <div><dt><code>POST /orders</code></dt><dd>Place a new order.</dd></div>
+      <div><dt><code>PUT /subscriptions/7</code></dt><dd>Replace subscription 7 with its updated representation. Some APIs use PATCH for partial changes.</dd></div>
+      <div><dt><code>DELETE /subscriptions/7</code></dt><dd>Remove subscription 7 if the API supports that operation.</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Five parts to look for</h2>
+    <ol>
+      <li><strong>Method.</strong> What action are you asking for?</li>
+      <li><strong>Endpoint.</strong> Where is the resource? Paths such as <code>/orders</code> are a common convention.</li>
+      <li><strong>Headers.</strong> What metadata travels with the request? An authorization header can carry a credential.</li>
+      <li><strong>Body.</strong> What data are you sending? A create request might carry JSON like <code>{"size":"2 bags"}</code>. The GET in this lab has no body.</li>
+      <li><strong>Status code.</strong> What happened? The server sends this back with its response.</li>
+    </ol>
+  </section>
+  <section id="lab">
+    <h2>Try a real GET request</h2>
+    <p>Fetch a random fact, then find the <code>fact</code> field in the raw response. This endpoint needs no API key.</p>
+    <pre>GET https://catfact.ninja/fact
+Accept: application/json</pre>
+    <button id="fetch-fact" type="button">Get a cat fact</button>
+    <button id="show-sample" type="button">View a sample response</button>
+    <p id="result-status" role="status">Ready to send a request.</p>
+    <p id="fact"></p>
+    <pre id="response" aria-label="Raw JSON response" hidden></pre>
+  </section>
+  <section>
+    <h2>Practice reading the status first</h2>
+    <p>Choose a simulated response to practice deciding what to check next.</p>
+    <label for="status-code">Response status</label>
+    <select id="status-code">
+      <option value="200">200 OK</option>
+      <option value="201">201 Created</option>
+      <option value="401">401 Unauthorized</option>
+      <option value="429">429 Too Many Requests</option>
+      <option value="500">500 Internal Server Error</option>
+    </select>
+    <p id="status-explanation" role="status">The request succeeded. Inspect the response body for the data you asked for.</p>
+  </section>
+  <section>
+    <h2>Knowledge check</h2>
+    <details><summary>Which method would you use to read an existing order?</summary><p><code>GET</code>, using the order’s resource path.</p></details>
+    <details><summary>Where does an Authorization credential go?</summary><p>In a request header. Keep secret credentials on the server in real projects.</p></details>
+    <details><summary>What would you do after a 429?</summary><p>Reduce the request rate and wait before retrying. Use the server’s <code>Retry-After</code> guidance when it’s present.</p></details>
+  </section>
+</main>
+</body>
+</html>
